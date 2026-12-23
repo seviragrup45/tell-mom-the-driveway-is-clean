@@ -7,8 +7,8 @@ Deterministic, no network, no randomness: every run writes the same line.
 import os
 
 ENTRY = (
-    "I warned you at 20%, 10% and 5%. You said 'five more minutes' "
-    "43 videos ago. This percent is my resignation letter."
+    "You ignored 20%, 10% and 5% for 43 videos of a man "
+    "pressure-washing a driveway. Tell Mom the driveway is clean."
 )
 
 
