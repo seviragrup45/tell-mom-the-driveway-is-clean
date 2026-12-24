@@ -1,28 +1,38 @@
 #!/usr/bin/env python3
-"""Phone at 1%: The Funniest Excuse.
+"""Phone at 1%: writes the final single-line entry to entry.txt."""
 
-Writes exactly one line of text (1-140 characters) to /output/entry.txt.
-Deterministic, no network, no randomness: every run writes the same line.
-"""
 import os
+from pathlib import Path
 
-ENTRY = (
-    "You ignored 20%, 10% and 5% for 43 videos of a man "
-    "pressure-washing a driveway. Tell Mom the driveway is clean."
+FINAL_EXCUSE = (
+    "You spent 19% at 2:14 AM zooming in on your ex's dog's collar "
+    "to see if your number's still on it. I'm not at 1%. I'm at 17%."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    text = ENTRY.strip()
-    assert text and not text.isspace(), "entry must not be blank"
-    assert 1 <= len(text) <= 140, f"entry must be 1-140 characters, got {len(text)}"
-    assert "\n" not in text, "entry must be exactly one line"
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
-    print(f"wrote {path} ({len(text)} chars)")
+def check_entry(line: str) -> str:
+    trimmed = line.strip()
+    if not trimmed:
+        raise ValueError("Entry cannot be blank or whitespace-only.")
+    if "\n" in trimmed or "\r" in trimmed:
+        raise ValueError("Entry must contain exactly one line.")
+    if len(trimmed) > 140:
+        raise ValueError(f"Entry exceeds 140 characters ({len(trimmed)}).")
+    return trimmed
+
+
+def get_output_path() -> Path:
+    base = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    base.mkdir(parents=True, exist_ok=True)
+    return base / "entry.txt"
+
+
+def main() -> None:
+    text = check_entry(FINAL_EXCUSE)
+    destination = get_output_path()
+    with destination.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(f"{text}\n")
+    print(f"Wrote {destination} | 1 line | {len(text)} chars")
 
 
 if __name__ == "__main__":
