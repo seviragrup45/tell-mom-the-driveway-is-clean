@@ -5,8 +5,8 @@ import os
 from pathlib import Path
 
 FINAL_EXCUSE = (
-    "You spent 19% at 2:14 AM zooming in on your ex's dog's collar "
-    "to see if your number's still on it. I'm not at 1%. I'm at 17%."
+    "I survived 43 minutes of you zooming in on your ex's dog's tag "
+    "at 2:14 AM hoping your number's still on it. I'm not at 1%. I'm at 17%."
 )
 
 
